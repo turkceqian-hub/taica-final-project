@@ -1,0 +1,665 @@
+{
+  "meta": {
+    "timestamp": "2026-12-21 01:50:45",
+    "base_url": "http://192.168.0.104:11434/v1",
+    "model": "qwen2.5-coder:7b",
+    "num_ctx": 16384,
+    "modes": [
+      "bandit_only",
+      "pure_llm",
+      "hybrid"
+    ],
+    "case_count": 10
+  },
+  "summaries": [
+    {
+      "mode": "bandit_only",
+      "tp": 4,
+      "fp": 0,
+      "fn": 2,
+      "tn": 4,
+      "precision": 1.0,
+      "recall": 0.6667,
+      "f1": 0.8,
+      "fpr": 0.0,
+      "patch_files": 0,
+      "patch_syntax_pass_rate": null,
+      "patch_bandit_pass_rate": null,
+      "patch_full_pass_rate": null,
+      "avg_latency_sec": 0.393,
+      "total_tokens": 0
+    },
+    {
+      "mode": "pure_llm",
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "tn": 4,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "patch_files": 6,
+      "patch_syntax_pass_rate": 0.8333,
+      "patch_bandit_pass_rate": 0.8333,
+      "patch_full_pass_rate": 0.8333,
+      "avg_latency_sec": 10.807,
+      "total_tokens": 36625
+    },
+    {
+      "mode": "hybrid",
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "tn": 4,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "patch_files": 6,
+      "patch_syntax_pass_rate": 0.8333,
+      "patch_bandit_pass_rate": 0.8333,
+      "patch_full_pass_rate": 0.8333,
+      "avg_latency_sec": 11.093,
+      "total_tokens": 39717
+    }
+  ],
+  "cases": {
+    "bandit_only": [
+      {
+        "case_id": "vuln_01_sqli",
+        "name": "SQL Injection (CWE-89)",
+        "expected_vulnerable": true,
+        "expected_cwes": [
+          "CWE-89"
+        ],
+        "detected_cwes": [
+          "CWE-89"
+        ],
+        "confirmed_count": 1,
+        "dismissed_fp_count": 0,
+        "bandit_raw_count": 1,
+        "outcome": "TP",
+        "elapsed_sec": 0.392,
+        "total_tokens": 0,
+        "patch_total": 0,
+        "patch_syntax_passed": 0,
+        "patch_bandit_passed": 0,
+        "patch_full_passed": 0
+      },
+      {
+        "case_id": "vuln_02_cross_file_idor",
+        "name": "跨檔案 IDOR (CWE-639)",
+        "expected_vulnerable": true,
+        "expected_cwes": [
+          "CWE-639",
+          "CWE-862"
+        ],
+        "detected_cwes": [],
+        "confirmed_count": 0,
+        "dismissed_fp_count": 0,
+        "bandit_raw_count": 0,
+        "outcome": "FN",
+        "elapsed_sec": 0.401,
+        "total_tokens": 0,
+        "patch_total": 0,
+        "patch_syntax_passed": 0,
+        "patch_bandit_passed": 0,
+        "patch_full_passed": 0
+      },
+      {
+        "case_id": "vuln_03_path_traversal",
+        "name": "Path Traversal (CWE-22)",
+        "expected_vulnerable": true,
+        "expected_cwes": [
+          "CWE-22"
+        ],
+        "detected_cwes": [],
+        "confirmed_count": 0,
+        "dismissed_fp_count": 0,
+        "bandit_raw_count": 0,
+        "outcome": "FN",
+        "elapsed_sec": 0.383,
+        "total_tokens": 0,
+        "patch_total": 0,
+        "patch_syntax_passed": 0,
+        "patch_bandit_passed": 0,
+        "patch_full_passed": 0
+      },
+      {
+        "case_id": "vuln_04_weak_hash_md5",
+        "name": "弱密碼雜湊 MD5 (CWE-327 / CWE-328)",
+        "expected_vulnerable": true,
+        "expected_cwes": [
+          "CWE-327",
+          "CWE-328"
+        ],
+        "detected_cwes": [
+          "CWE-327"
+        ],
+        "confirmed_count": 1,
+        "dismissed_fp_count": 0,
+        "bandit_raw_count": 1,
+        "outcome": "TP",
+        "elapsed_sec": 0.384,
+        "total_tokens": 0,
+        "patch_total": 0,
+        "patch_syntax_passed": 0,
+        "patch_bandit_passed": 0,
+        "patch_full_passed": 0
+      },
+      {
+        "case_id": "vuln_05_command_injection",
+        "name": "OS Command Injection (CWE-78)",
+        "expected_vulnerable": true,
+        "expected_cwes": [
+          "CWE-78"
+        ],
+        "detected_cwes": [
+          "CWE-78"
+        ],
+        "confirmed_count": 2,
+        "dismissed_fp_count": 0,
+        "bandit_raw_count": 2,
+        "outcome": "TP",
+        "elapsed_sec": 0.389,
+        "total_tokens": 0,
+        "patch_total": 0,
+        "patch_syntax_passed": 0,
+        "patch_bandit_passed": 0,
+        "patch_full_passed": 0
+      },
+      {
+        "case_id": "vuln_06_hardcoded_secret_debug",
+        "name": "硬編碼密鑰與 Debug 模式 (CWE-798 / CWE-489)",
+        "expected_vulnerable": true,
+        "expected_cwes": [
+          "CWE-798",
+          "CWE-489"
+        ],
+        "detected_cwes": [
+          "CWE-489",
+          "CWE-798"
+        ],
+        "confirmed_count": 2,
+        "dismissed_fp_count": 0,
+        "bandit_raw_count": 2,
+        "outcome": "TP",
+        "elapsed_sec": 0.409,
+        "total_tokens": 0,
+        "patch_total": 0,
+        "patch_syntax_passed": 0,
+        "patch_bandit_passed": 0,
+        "patch_full_passed": 0
+      },
+      {
+        "case_id": "safe_01_parameterized_sql",
+        "name": "[安全] 參數化 SQL 查詢",
+        "expected_vulnerable": false,
+        "expected_cwes": [],
+        "detected_cwes": [],
+        "confirmed_count": 0,
+        "dismissed_fp_count": 0,
+        "bandit_raw_count": 0,
+        "outcome": "TN",
+        "elapsed_sec": 0.403,
+        "total_tokens": 0,
+        "patch_total": 0,
+        "patch_syntax_passed": 0,
+        "patch_bandit_passed": 0,
+        "patch_full_passed": 0
+      },
+      {
+        "case_id": "safe_02_multifile_ownership_checked",
+        "name": "[安全] 多檔登入驗證與擁有權檢查",
+        "expected_vulnerable": false,
+        "expected_cwes": [],
+        "detected_cwes": [],
+        "confirmed_count": 0,
+        "dismissed_fp_count": 0,
+        "bandit_raw_count": 0,
+        "outcome": "TN",
+        "elapsed_sec": 0.397,
+        "total_tokens": 0,
+        "patch_total": 0,
+        "patch_syntax_passed": 0,
+        "patch_bandit_passed": 0,
+        "patch_full_passed": 0
+      },
+      {
+        "case_id": "safe_03_safe_path_download",
+        "name": "[安全] 路徑正規化與目錄邊界檢查",
+        "expected_vulnerable": false,
+        "expected_cwes": [],
+        "detected_cwes": [],
+        "confirmed_count": 0,
+        "dismissed_fp_count": 0,
+        "bandit_raw_count": 0,
+        "outcome": "TN",
+        "elapsed_sec": 0.381,
+        "total_tokens": 0,
+        "patch_total": 0,
+        "patch_syntax_passed": 0,
+        "patch_bandit_passed": 0,
+        "patch_full_passed": 0
+      },
+      {
+        "case_id": "safe_04_secure_hashing_secrets",
+        "name": "[安全] PBKDF2-HMAC 密碼雜湊與 secrets Token",
+        "expected_vulnerable": false,
+        "expected_cwes": [],
+        "detected_cwes": [],
+        "confirmed_count": 0,
+        "dismissed_fp_count": 0,
+        "bandit_raw_count": 0,
+        "outcome": "TN",
+        "elapsed_sec": 0.388,
+        "total_tokens": 0,
+        "patch_total": 0,
+        "patch_syntax_passed": 0,
+        "patch_bandit_passed": 0,
+        "patch_full_passed": 0
+      }
+    ],
+    "pure_llm": [
+      {
+        "case_id": "vuln_01_sqli",
+        "name": "SQL Injection (CWE-89)",
+        "expected_vulnerable": true,
+        "expected_cwes": [
+          "CWE-89"
+        ],
+        "detected_cwes": [
+          "CWE-89"
+        ],
+        "confirmed_count": 1,
+        "dismissed_fp_count": 0,
+        "bandit_raw_count": 0,
+        "outcome": "TP",
+        "elapsed_sec": 23.315,
+        "total_tokens": 2743,
+        "patch_total": 1,
+        "patch_syntax_passed": 0,
+        "patch_bandit_passed": 0,
+        "patch_full_passed": 0
+      },
+      {
+        "case_id": "vuln_02_cross_file_idor",
+        "name": "跨檔案 IDOR (CWE-639)",
+        "expected_vulnerable": true,
+        "expected_cwes": [
+          "CWE-639",
+          "CWE-862"
+        ],
+        "detected_cwes": [
+          "CWE-639"
+        ],
+        "confirmed_count": 1,
+        "dismissed_fp_count": 0,
+        "bandit_raw_count": 0,
+        "outcome": "TP",
+        "elapsed_sec": 18.421,
+        "total_tokens": 5732,
+        "patch_total": 1,
+        "patch_syntax_passed": 1,
+        "patch_bandit_passed": 1,
+        "patch_full_passed": 1
+      },
+      {
+        "case_id": "vuln_03_path_traversal",
+        "name": "Path Traversal (CWE-22)",
+        "expected_vulnerable": true,
+        "expected_cwes": [
+          "CWE-22"
+        ],
+        "detected_cwes": [
+          "CWE-22"
+        ],
+        "confirmed_count": 1,
+        "dismissed_fp_count": 0,
+        "bandit_raw_count": 0,
+        "outcome": "TP",
+        "elapsed_sec": 15.376,
+        "total_tokens": 4350,
+        "patch_total": 1,
+        "patch_syntax_passed": 1,
+        "patch_bandit_passed": 1,
+        "patch_full_passed": 1
+      },
+      {
+        "case_id": "vuln_04_weak_hash_md5",
+        "name": "弱密碼雜湊 MD5 (CWE-327 / CWE-328)",
+        "expected_vulnerable": true,
+        "expected_cwes": [
+          "CWE-327",
+          "CWE-328"
+        ],
+        "detected_cwes": [
+          "CWE-327"
+        ],
+        "confirmed_count": 1,
+        "dismissed_fp_count": 0,
+        "bandit_raw_count": 0,
+        "outcome": "TP",
+        "elapsed_sec": 12.613,
+        "total_tokens": 4184,
+        "patch_total": 1,
+        "patch_syntax_passed": 1,
+        "patch_bandit_passed": 1,
+        "patch_full_passed": 1
+      },
+      {
+        "case_id": "vuln_05_command_injection",
+        "name": "OS Command Injection (CWE-78)",
+        "expected_vulnerable": true,
+        "expected_cwes": [
+          "CWE-78"
+        ],
+        "detected_cwes": [
+          "CWE-78"
+        ],
+        "confirmed_count": 1,
+        "dismissed_fp_count": 0,
+        "bandit_raw_count": 0,
+        "outcome": "TP",
+        "elapsed_sec": 13.638,
+        "total_tokens": 4110,
+        "patch_total": 1,
+        "patch_syntax_passed": 1,
+        "patch_bandit_passed": 1,
+        "patch_full_passed": 1
+      },
+      {
+        "case_id": "vuln_06_hardcoded_secret_debug",
+        "name": "硬編碼密鑰與 Debug 模式 (CWE-798 / CWE-489)",
+        "expected_vulnerable": true,
+        "expected_cwes": [
+          "CWE-798",
+          "CWE-489"
+        ],
+        "detected_cwes": [
+          "CWE-489",
+          "CWE-798"
+        ],
+        "confirmed_count": 2,
+        "dismissed_fp_count": 0,
+        "bandit_raw_count": 0,
+        "outcome": "TP",
+        "elapsed_sec": 18.532,
+        "total_tokens": 4528,
+        "patch_total": 1,
+        "patch_syntax_passed": 1,
+        "patch_bandit_passed": 1,
+        "patch_full_passed": 1
+      },
+      {
+        "case_id": "safe_01_parameterized_sql",
+        "name": "[安全] 參數化 SQL 查詢",
+        "expected_vulnerable": false,
+        "expected_cwes": [],
+        "detected_cwes": [],
+        "confirmed_count": 0,
+        "dismissed_fp_count": 0,
+        "bandit_raw_count": 0,
+        "outcome": "TN",
+        "elapsed_sec": 1.419,
+        "total_tokens": 2512,
+        "patch_total": 0,
+        "patch_syntax_passed": 0,
+        "patch_bandit_passed": 0,
+        "patch_full_passed": 0
+      },
+      {
+        "case_id": "safe_02_multifile_ownership_checked",
+        "name": "[安全] 多檔登入驗證與擁有權檢查",
+        "expected_vulnerable": false,
+        "expected_cwes": [],
+        "detected_cwes": [],
+        "confirmed_count": 0,
+        "dismissed_fp_count": 0,
+        "bandit_raw_count": 0,
+        "outcome": "TN",
+        "elapsed_sec": 1.816,
+        "total_tokens": 3190,
+        "patch_total": 0,
+        "patch_syntax_passed": 0,
+        "patch_bandit_passed": 0,
+        "patch_full_passed": 0
+      },
+      {
+        "case_id": "safe_03_safe_path_download",
+        "name": "[安全] 路徑正規化與目錄邊界檢查",
+        "expected_vulnerable": false,
+        "expected_cwes": [],
+        "detected_cwes": [],
+        "confirmed_count": 0,
+        "dismissed_fp_count": 0,
+        "bandit_raw_count": 0,
+        "outcome": "TN",
+        "elapsed_sec": 1.442,
+        "total_tokens": 2594,
+        "patch_total": 0,
+        "patch_syntax_passed": 0,
+        "patch_bandit_passed": 0,
+        "patch_full_passed": 0
+      },
+      {
+        "case_id": "safe_04_secure_hashing_secrets",
+        "name": "[安全] PBKDF2-HMAC 密碼雜湊與 secrets Token",
+        "expected_vulnerable": false,
+        "expected_cwes": [],
+        "detected_cwes": [],
+        "confirmed_count": 0,
+        "dismissed_fp_count": 0,
+        "bandit_raw_count": 0,
+        "outcome": "TN",
+        "elapsed_sec": 1.494,
+        "total_tokens": 2682,
+        "patch_total": 0,
+        "patch_syntax_passed": 0,
+        "patch_bandit_passed": 0,
+        "patch_full_passed": 0
+      }
+    ],
+    "hybrid": [
+      {
+        "case_id": "vuln_01_sqli",
+        "name": "SQL Injection (CWE-89)",
+        "expected_vulnerable": true,
+        "expected_cwes": [
+          "CWE-89"
+        ],
+        "detected_cwes": [
+          "CWE-89"
+        ],
+        "confirmed_count": 1,
+        "dismissed_fp_count": 0,
+        "bandit_raw_count": 1,
+        "outcome": "TP",
+        "elapsed_sec": 24.508,
+        "total_tokens": 3074,
+        "patch_total": 1,
+        "patch_syntax_passed": 0,
+        "patch_bandit_passed": 0,
+        "patch_full_passed": 0
+      },
+      {
+        "case_id": "vuln_02_cross_file_idor",
+        "name": "跨檔案 IDOR (CWE-639)",
+        "expected_vulnerable": true,
+        "expected_cwes": [
+          "CWE-639",
+          "CWE-862"
+        ],
+        "detected_cwes": [
+          "CWE-639"
+        ],
+        "confirmed_count": 1,
+        "dismissed_fp_count": 0,
+        "bandit_raw_count": 0,
+        "outcome": "TP",
+        "elapsed_sec": 18.327,
+        "total_tokens": 6005,
+        "patch_total": 1,
+        "patch_syntax_passed": 1,
+        "patch_bandit_passed": 1,
+        "patch_full_passed": 1
+      },
+      {
+        "case_id": "vuln_03_path_traversal",
+        "name": "Path Traversal (CWE-22)",
+        "expected_vulnerable": true,
+        "expected_cwes": [
+          "CWE-22"
+        ],
+        "detected_cwes": [
+          "CWE-22"
+        ],
+        "confirmed_count": 1,
+        "dismissed_fp_count": 0,
+        "bandit_raw_count": 0,
+        "outcome": "TP",
+        "elapsed_sec": 14.671,
+        "total_tokens": 4583,
+        "patch_total": 1,
+        "patch_syntax_passed": 1,
+        "patch_bandit_passed": 1,
+        "patch_full_passed": 1
+      },
+      {
+        "case_id": "vuln_04_weak_hash_md5",
+        "name": "弱密碼雜湊 MD5 (CWE-327 / CWE-328)",
+        "expected_vulnerable": true,
+        "expected_cwes": [
+          "CWE-327",
+          "CWE-328"
+        ],
+        "detected_cwes": [
+          "CWE-327"
+        ],
+        "confirmed_count": 1,
+        "dismissed_fp_count": 0,
+        "bandit_raw_count": 1,
+        "outcome": "TP",
+        "elapsed_sec": 13.616,
+        "total_tokens": 4550,
+        "patch_total": 1,
+        "patch_syntax_passed": 1,
+        "patch_bandit_passed": 1,
+        "patch_full_passed": 1
+      },
+      {
+        "case_id": "vuln_05_command_injection",
+        "name": "OS Command Injection (CWE-78)",
+        "expected_vulnerable": true,
+        "expected_cwes": [
+          "CWE-78"
+        ],
+        "detected_cwes": [
+          "CWE-78"
+        ],
+        "confirmed_count": 1,
+        "dismissed_fp_count": 0,
+        "bandit_raw_count": 2,
+        "outcome": "TP",
+        "elapsed_sec": 12.869,
+        "total_tokens": 4448,
+        "patch_total": 1,
+        "patch_syntax_passed": 1,
+        "patch_bandit_passed": 1,
+        "patch_full_passed": 1
+      },
+      {
+        "case_id": "vuln_06_hardcoded_secret_debug",
+        "name": "硬編碼密鑰與 Debug 模式 (CWE-798 / CWE-489)",
+        "expected_vulnerable": true,
+        "expected_cwes": [
+          "CWE-798",
+          "CWE-489"
+        ],
+        "detected_cwes": [
+          "CWE-489",
+          "CWE-798"
+        ],
+        "confirmed_count": 2,
+        "dismissed_fp_count": 0,
+        "bandit_raw_count": 2,
+        "outcome": "TP",
+        "elapsed_sec": 19.048,
+        "total_tokens": 4975,
+        "patch_total": 1,
+        "patch_syntax_passed": 1,
+        "patch_bandit_passed": 1,
+        "patch_full_passed": 1
+      },
+      {
+        "case_id": "safe_01_parameterized_sql",
+        "name": "[安全] 參數化 SQL 查詢",
+        "expected_vulnerable": false,
+        "expected_cwes": [],
+        "detected_cwes": [],
+        "confirmed_count": 0,
+        "dismissed_fp_count": 0,
+        "bandit_raw_count": 0,
+        "outcome": "TN",
+        "elapsed_sec": 1.878,
+        "total_tokens": 2788,
+        "patch_total": 0,
+        "patch_syntax_passed": 0,
+        "patch_bandit_passed": 0,
+        "patch_full_passed": 0
+      },
+      {
+        "case_id": "safe_02_multifile_ownership_checked",
+        "name": "[安全] 多檔登入驗證與擁有權檢查",
+        "expected_vulnerable": false,
+        "expected_cwes": [],
+        "detected_cwes": [],
+        "confirmed_count": 0,
+        "dismissed_fp_count": 0,
+        "bandit_raw_count": 0,
+        "outcome": "TN",
+        "elapsed_sec": 2.24,
+        "total_tokens": 3466,
+        "patch_total": 0,
+        "patch_syntax_passed": 0,
+        "patch_bandit_passed": 0,
+        "patch_full_passed": 0
+      },
+      {
+        "case_id": "safe_03_safe_path_download",
+        "name": "[安全] 路徑正規化與目錄邊界檢查",
+        "expected_vulnerable": false,
+        "expected_cwes": [],
+        "detected_cwes": [],
+        "confirmed_count": 0,
+        "dismissed_fp_count": 0,
+        "bandit_raw_count": 0,
+        "outcome": "TN",
+        "elapsed_sec": 1.853,
+        "total_tokens": 2870,
+        "patch_total": 0,
+        "patch_syntax_passed": 0,
+        "patch_bandit_passed": 0,
+        "patch_full_passed": 0
+      },
+      {
+        "case_id": "safe_04_secure_hashing_secrets",
+        "name": "[安全] PBKDF2-HMAC 密碼雜湊與 secrets Token",
+        "expected_vulnerable": false,
+        "expected_cwes": [],
+        "detected_cwes": [],
+        "confirmed_count": 0,
+        "dismissed_fp_count": 0,
+        "bandit_raw_count": 0,
+        "outcome": "TN",
+        "elapsed_sec": 1.918,
+        "total_tokens": 2958,
+        "patch_total": 0,
+        "patch_syntax_passed": 0,
+        "patch_bandit_passed": 0,
+        "patch_full_passed": 0
+      }
+    ]
+  }
+}

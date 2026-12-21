@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.env
+.streamlit/secrets.toml
+.DS_Store
+Thumbs.db
+*.egg-info/
+dist/
+build/
+
+# 個人簡報風格參考資料夾（非執行期相依）
+簡報風格/
+
+# 影片剪輯與語音合成暫存檔（可由腳本重新產生）
+submission/assets/video_work/
+submission/assets/bgm.wav
+submission/assets/grid_bg_*.png
